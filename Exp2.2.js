@@ -1,50 +1,47 @@
-const svg = document.getElementById("canvas");
-const colorInput = document.getElementById("color");
-const undoBtn = document.getElementById("undo");
-const clearBtn = document.getElementById("clear");
-const countEl = document.getElementById("count");
 
-let circles = [];
+const products = [
+  { name: "Wireless Headphones", price: 129.99, category: "electronics" },
+  { name: "Cotton T-Shirt", price: 24.99, category: "clothing" },
+  { name: "Bluetooth Speaker", price: 89.99, category: "electronics" },
+  { name: "Denim Jeans", price: 59.99, category: "clothing" }
+];
 
-// convert mouse point to SVG viewBox coordinates
-function getPoint(e) {
-  const rect = svg.getBoundingClientRect();
-  const x = (e.clientX - rect.left) * (800 / rect.width);
-  const y = (e.clientY - rect.top) * (450 / rect.height);
-  return { x, y };
+const grid = document.getElementById("productGrid");
+const filterSelect = document.getElementById("filterSelect");
+
+
+function createCard(p) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <div class="title">${p.name}</div>
+    <div class="price">$${p.price.toFixed(2)}</div>
+    <span class="tag ${p.category}">${p.category}</span>
+  `;
+
+  return card;
 }
 
-function updateCount() {
-  countEl.textContent = circles.length;
+
+function renderProducts(list) {
+  grid.innerHTML = "";
+  list.forEach(p => grid.appendChild(createCard(p)));
 }
 
-// click to draw a circle
-svg.addEventListener("click", (e) => {
-  const p = getPoint(e);
+function filterByCategory(category) {
+  if (category === "all") return products;
+  return products.filter(p => p.category === category);
+}
 
-  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  c.setAttribute("cx", p.x);
-  c.setAttribute("cy", p.y);
-  c.setAttribute("r", 14);                 // fixed size (simple)
-  c.setAttribute("fill", colorInput.value);
 
-  svg.appendChild(c);
-  circles.push(c);
-  updateCount();
-});
+function handleFilterChange() {
+  const selected = filterSelect.value;
+  const filtered = filterByCategory(selected);
+  renderProducts(filtered);
+}
 
-// undo last circle
-undoBtn.addEventListener("click", () => {
-  const last = circles.pop();
-  if (last) last.remove();
-  updateCount();
-});
+filterSelect.addEventListener("change", handleFilterChange);
 
-// clear all circles
-clearBtn.addEventListener("click", () => {
-  circles.forEach(c => c.remove());
-  circles = [];
-  updateCount();
-});
 
-updateCount();
+renderProducts(products);

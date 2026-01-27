@@ -6,8 +6,8 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #000000;
+  background: #c7eac0;
+  color: #0f172a;
 }
 
 .wrap {
@@ -37,7 +37,7 @@ select {
   flex: 1;
   padding: 16px 18px;
   font-size: 26px;
-  border: 2px solid #5173c9;
+  border: 2px solid #d6dbe8;
   border-radius: 12px;
   background: #fff;
   outline: none;
@@ -50,7 +50,7 @@ select {
 }
 
 .card {
-  background: #45cfc5;
+  background: #85e869;
   border: 2px solid #d6dbe8;
   border-radius: 14px;
   padding: 28px;
@@ -80,11 +80,11 @@ select {
 }
 
 .tag.electronics {
-  background: #000308;
+  background: #000000;
 }
 
 .tag.clothing {
-  background: #303641;
+  background: #5f5f61;
 }
 
 /* Mobile */
