@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box {
+  width: 900px;
+  max-width: 95vw;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid #dbe2ee;
+}
+
+/* Top controls */
+.top {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 14px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+input[type="color"] {
+  width: 42px;
+  height: 34px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Buttons */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #2f6bff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+#clear {
+  background: #6b7280;
+}
+
+/* SVG Canvas */
+#canvas {
+  width: 100%;
+  height: 420px;          /* IMPORTANT: fixed height */
+  display: block;         /* IMPORTANT: makes SVG clickable */
+  background: #ffffff;
+  border: 2px dashed #cfd6e4;
+  border-radius: 14px;
+  cursor: crosshair;
+}
+
+/* Circle count */
+.count {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 600;
+}

@@ -1,0 +1,97 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #000000;
+}
+
+.wrap {
+  width: min(900px, 92vw);
+  margin: 60px auto;
+}
+
+h1 {
+  font-size: 64px;
+  font-weight: 800;
+  margin-bottom: 26px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+label {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+select {
+  flex: 1;
+  padding: 16px 18px;
+  font-size: 26px;
+  border: 2px solid #5173c9;
+  border-radius: 12px;
+  background: #fff;
+  outline: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.card {
+  background: #45cfc5;
+  border: 2px solid #d6dbe8;
+  border-radius: 14px;
+  padding: 28px;
+  min-height: 230px;
+}
+
+.title {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 24px;
+  color: white;
+  text-transform: lowercase;
+}
+
+.tag.electronics {
+  background: #000308;
+}
+
+.tag.clothing {
+  background: #303641;
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  h1 { font-size: 46px; }
+  label { font-size: 22px; }
+  select { font-size: 20px; }
+  .grid { grid-template-columns: 1fr; }
+  .title { font-size: 34px; }
+}

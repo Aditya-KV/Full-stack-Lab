@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 2</title>
+  <link rel="stylesheet" href="Asign2.css">
+</head>
+<body>
+
+<h2>Task 1: Image Gallery</h2>
+
+<div class="gallery">
+  <div class="preview">
+    <img id="previewImg" src="https://via.placeholder.com/400">
+  </div>
+
+  <div class="thumbnails">
+    <img src="https://friedrich-pm.com/wp-content/uploads/2024/11/911GT3_RS-scaled.jpg" onclick="changeImage(this)">
+    <img src="https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_3392/q_auto/v1740000000/fom-website/2025/Ferrari/Ferrari%20SF-25%20launch%20renders/F677_still_02_v11_169.webp" onclick="changeImage(this)">
+    <img src="https://i.ytimg.com/vi/oS0ade9yBdI/sddefault.jpg" onclick="changeImage(this)">
+    <img src="https://media.evo.co.uk/image/upload/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1571410826/evo/2019/10/Porsche%20919%20Hybrid%20drive%20.jpg" onclick="changeImage(this)">
+    <img src="https://images.travelandleisureasia.com/wp-content/uploads/sites/2/2024/03/05150015/bergen.jpeg" onclick="changeImage(this)">
+    <img src="https://i.ytimg.com/vi/l0IxdY-6Q_s/maxresdefault.jpg" onclick="changeImage(this)">
+    <img src="https://images.squarespace-cdn.com/content/v1/62670b7ab9ef2f2b43bdf091/1682533761445-NFKS4A1L3FKI4Q5V5IFC/SLS+Renntech-7.jpeg" onclick="changeImage(this)">
+
+  </div>
+</div>
+
+<hr>
+
+<h2>Task 2: Dynamic Table Generator</h2>
+
+<div class="form">
+  <input type="text" id="name" placeholder="Name">
+  <input type="number" id="age" placeholder="Age">
+  <input type="text" id="course" placeholder="Course">
+  <button onclick="addRow()">Add</button>
+</div>
+
+<table id="dataTable">
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Course</th>
+    <th>Action</th>
+  </tr>
+</table>
+
+<script src="Assign2.js"></script>
+</body>
+</html>
